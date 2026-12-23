@@ -919,6 +919,10 @@ html,body{max-width:100%;overflow-x:hidden}
 .wvid .wbanner{position:absolute!important;left:50%!important;top:0!important;transform:translateX(-50%)!important;width:min(100%,868px)!important;max-width:100%!important;height:auto!important}
 .hero.hero{overflow:hidden!important}
 html.lite *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+
+/* v4: simplest possible banner layout (no vw, no var, no transform) */
+.wvid{aspect-ratio:auto!important;max-height:none!important;height:auto!important;overflow:hidden!important;position:relative!important}
+.wvid .wbanner{position:relative!important;left:auto!important;top:auto!important;transform:none!important;display:block!important;width:100%!important;max-width:868px!important;height:auto!important;margin:0 auto -2.4%!important}
 </style>
 
 <script>
