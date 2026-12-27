@@ -630,12 +630,16 @@ html,body{max-width:100%;overflow-x:hidden}
 .wvid{--bh:auto!important;height:auto!important;overflow:hidden!important;aspect-ratio:1000/690;max-height:600px}
 .wvid .wbanner{position:absolute!important;left:50%!important;top:0!important;transform:translateX(-50%)!important;width:min(100%,868px)!important;max-width:100%!important;height:auto!important}
 .hero.hero{overflow:hidden!important}
-html.lite *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 
 /* v4: simplest possible banner layout (no vw, no var, no transform) */
 .wvid{aspect-ratio:auto!important;max-height:none!important;height:auto!important;overflow:hidden!important;position:relative!important}
 .wvid .wbanner{position:relative!important;left:auto!important;top:auto!important;transform:none!important;display:block!important;width:100%!important;max-width:868px!important;height:auto!important;margin:0 auto -2.4%!important}
 
+
+/* Glass panel: keep it on its own GPU layer so Safari never drops the blur; slightly stronger tint as a fallback */
+.card .glass{transform:translate3d(0,0,0);-webkit-transform:translate3d(0,0,0);will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.04))!important;
+  -webkit-backdrop-filter:blur(8px) saturate(120%)!important;backdrop-filter:blur(8px) saturate(120%)!important}
 </style>
 </head>
 <body>
@@ -776,9 +780,9 @@ const PRODUCTS = [
   { name: "Chrome Hearts Half Frame",        photo: "img-halfframe",    price: 200, soldOut: true },
   { name: "Cartier Diamond Cut Fumés",       photo: "img-fumes",        price: 185 },
   { name: "Cartier Diamond Photochromic",    photo: "img-photochromic", price: 200 },
-  { name: "New Era LA Pink & White",         photo: "img-cap1",         price: 200 },
-  { name: "New Era NY Black", photo: "img-cap2",        price: 200 },
-  { name: "New Era LA Blue",    photo: "img-cap3",         price: 200 }
+  { name: "New Era LA Pink & White",         photo: "img-cap1",         price: 170 },
+  { name: "New Era NY Black", photo: "img-cap2",        price: 170 },
+  { name: "New Era LA Blue",    photo: "img-cap3",         price: 170 }
 ];
 
 /* =====================================================
@@ -1048,5 +1052,13 @@ if(window.DeviceOrientationEvent&&"ontouchstart" in window)addEventListener("dev
 })();
 </script>
 <script>(function(){var m=document.querySelector(".marquee");function f(){if(m)document.documentElement.style.setProperty("--mq",(m.offsetHeight+12)+"px")}f();addEventListener("resize",f);addEventListener("load",f)})();</script>
+<script>
+/* Safari sometimes skips a backdrop-filter that was created before its photo finished loading. Re-create the panels once the page and images are ready. */
+(function(){function kick(){var g=document.querySelectorAll('.card .glass');for(var i=0;i<g.length;i++)g[i].style.display='none';void document.body.offsetHeight;requestAnimationFrame(function(){for(var i=0;i<g.length;i++)g[i].style.display=''})}
+window.addEventListener('load',function(){kick();setTimeout(kick,400);setTimeout(kick,1500)});
+window.addEventListener('pageshow',kick);document.addEventListener('visibilitychange',function(){if(!document.hidden)kick()});
+window.addEventListener('orientationchange',function(){setTimeout(kick,300)});
+var once=false;window.addEventListener('scroll',function(){if(once)return;once=true;kick()},{passive:true})})();
+</script>
 </body>
 </html>
